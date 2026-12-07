@@ -1,0 +1,41 @@
+Table cajas {
+  id int [pk, increment]
+  sucursal_id int [not null, ref: > sucursales.id]
+  nombre varchar(100) [not null]
+  estado varchar(20) [not null, default: 'cerrada']
+  created_at datetime
+  updated_at datetime
+}
+
+Table arqueos {
+  id int [pk, increment]
+  caja_id int [not null, ref: > cajas.id]
+  usuario_id int [not null, ref: > usuarios.id]
+  sucursal_id int [not null, ref: > sucursales.id]
+
+  fecha_apertura datetime [not null]
+  fecha_cierre datetime
+
+  monto_inicial decimal(12,2) [not null, default: 0]
+  total_ingresos decimal(12,2) [not null, default: 0]
+  total_egresos decimal(12,2) [not null, default: 0]
+  monto_contado decimal(12,2) [not null, default: 0]
+  diferencia decimal(12,2) [not null, default: 0]
+
+  estado varchar(20) [not null, default: 'abierto']
+  observaciones text
+
+  created_at datetime
+  updated_at datetime
+}
+
+Table arqueo_detalles {
+  id int [pk, increment]
+  arqueo_id int [not null, ref: > arqueos.id]
+  tipo varchar(20) [not null]
+  concepto varchar(200) [not null]
+  monto decimal(12,2) [not null, default: 0]
+  referencia varchar(100)
+  created_at datetime
+  updated_at datetime
+}

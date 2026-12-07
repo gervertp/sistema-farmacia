@@ -1,0 +1,305 @@
+﻿Table ajustes {
+  id int [pk, increment]
+  
+  nombre varchar(150) [not null]
+  descripcion text
+  direccion text
+  telefono varchar(50)
+  email varchar(150)
+  divisa varchar(10) [not null, default: 'USD']
+  logo varchar(255) [null]
+  web varchar(255) [null]
+}
+
+Table roles {
+  id int [pk, increment]
+  nombre varchar(100) [not null, unique]
+}
+
+Table usuarios {
+  id int [pk, increment]
+  rol_id int [ref: > roles.id]
+
+  name varchar(100) [not null]
+  email varchar(150) [not null, unique]
+  password varchar(255) [not null]
+}
+
+Table sucursales {
+  id int [pk, increment]
+  nombre varchar(150) [not null]
+  direccion text
+  telefono varchar(50)
+  estado enum('activa','inactiva') [not null, default: 'activa']
+}
+
+Table empleados {
+  id int [pk, increment]
+  usuario_id int [ref: > usuarios.id]
+  sucursal_id int [ref: > sucursales.id]
+  
+  nombres varchar(255) [not null]
+  apellidos varchar(255) [not null]
+  tipo_doc enum('CI','DNI','RUC','PASAPORTE','OTRO') [not null]
+  numero_doc varchar(50) [not null, unique] 
+  telefono varchar(50)
+  direccion text
+  profesion varchar(150)
+  fecha_nacimiento date
+  genero enum('M','F')
+  avatar varchar(255) [null]
+  estado enum('activo','inactivo') [not null, default: 'activo']
+}
+
+Table categorias {
+  id int [pk, increment]
+  nombre varchar(150) [not null, unique]
+}
+
+Table laboratorios {
+  id int [pk, increment]
+  nombre varchar(150) [not null, unique]
+}
+
+Table forma_farmaceuticas {
+  id int [pk, increment]
+  nombre varchar(150) [not null, unique]
+}
+
+Table presentacions {
+  id int [pk, increment]
+  nombre varchar(150) [not null, unique]
+}
+
+Table productos {
+  id int [pk, increment]
+
+  categoria_id int [ref: > categorias.id]
+  laboratorio_id int [ref: > laboratorios.id]
+  forma_farmaceutica_id int [ref: > forma_farmaceuticas.id]
+  presentacion_id int [ref: > presentacions.id]
+
+  codigo_producto varchar(50) [unique, not null]
+  codigo_barra varchar(50) [unique, null]
+  nombre_comercial varchar(255) [not null]
+  nombre_generico varchar(255) [not null]
+  concentracion varchar(100)
+  accion_terapeutica varchar(255)
+  unidad_medida varchar(50)
+  usa_receta boolean [not null, default: false]
+  imagen varchar(255) [null]
+}
+
+Table lotes {
+  id int [pk, increment]
+  producto_id int [ref: > productos.id]
+  proveedor_id int [ref: > proveedores.id]
+
+  nombre varchar(150) [not null , unique]
+  fecha_vencimiento date
+  fecha_fabricacion date
+}
+
+Table ubicacion_fisica {
+  id int [pk, increment]
+  sucursal_id int [ref: > sucursales.id]
+
+  nombre varchar(150) [not null]
+  descripcion text
+}
+
+Table clientes {
+  id int [pk, increment]
+
+  ci_nit varchar(50) [not null, unique]
+  nombres_apellidos varchar(255) [not null]
+  email varchar(150)
+  telefono varchar(50)
+}
+
+Table proveedores {
+  id int [pk, increment]
+  nombre varchar(255) [not null]
+  telefono varchar(50)
+  email varchar(150)
+  direccion text
+  contacto varchar(150)
+  notas text
+}
+
+
+Table inventarios {
+  id int [pk, increment]
+  
+  lote_id int [not null, ref: > lotes.id]
+  ubicacion_fisica_id int [not null, ref: > ubicacion_fisica.id]
+  compra_id int [ref: > compras.id]
+  
+  sucursal_id int
+  producto_id int
+  
+  precio_compra_unidad decimal(12,2) [not null]
+  precio_venta_unidad decimal(12,2) [not null]
+  porcentaje_ganancia_unidad decimal(5,2) [not null]
+  cantidad int [not null]
+  stock_minimo int [not null, default: 0]
+  stock_maximo int [not null, default: 0]
+  fecha_registro datetime [not null, default: `CURRENT_TIMESTAMP`]
+  
+  estado enum('compra','ajuste','traslado') [not null]
+}
+
+Table tmp_compras {
+  id int [pk, increment]
+
+  usuario_id int [ref: > usuarios.id]
+  sucursal_id int [ref: > sucursales.id]
+  producto_id int [ref: > productos.id]
+  
+  precio_compra_unidad decimal(12,2) [not null]
+  precio_venta_unidad decimal(12,2) [not null]
+  porcentaje_ganancia_unidad decimal(5,2) [not null]
+  cantidad int [not null]
+  fecha_creacion datetime [not null, default: `CURRENT_TIMESTAMP`]
+  estado enum('activo','inactivo') [not null, default: 'activo']
+}
+
+Table compras {
+  id int [pk, increment]
+  
+  sucursal_id int [not null, ref: > sucursales.id]
+  proveedor_id int [ref: > proveedores.id]
+  usuario_id int [ref: > usuarios.id]
+  
+  fecha_compra datetime [not null, default: `CURRENT_TIMESTAMP`]
+  total_compra decimal(12,2) [not null, default: 0.00]
+  estado enum('pendiente','recibido','cancelado') [not null, default: 'pendiente']
+  comprobante varchar(100) [null]
+  notas text
+}
+
+Table compras_detalle {
+  id int [pk, increment]
+  
+  compra_id int [ref: > compras.id]
+  producto_id int [ref: > productos.id]
+  lote_id int [ref: > lotes.id]
+  
+  precio_compra_unidad decimal(12,2) [not null]
+  precio_venta_unidad decimal(12,2) [not null]
+  porcentaje_ganancia_unidad decimal(5,2) [not null]
+  cantidad int [not null]
+}
+
+Table cajas {
+  id int [pk, increment]
+  sucursal_id int [not null, ref: > sucursales.id]
+  nombre varchar(100) [not null]
+  estado varchar(20) [not null, default: 'cerrada']
+}
+
+Table arqueos {
+  id int [pk, increment]
+  caja_id int [not null, ref: > cajas.id]
+  usuario_id int [not null, ref: > usuarios.id]
+  sucursal_id int [not null, ref: > sucursales.id]
+  fecha_apertura datetime [not null]
+  fecha_cierre datetime
+  monto_inicial decimal(12,2) [not null, default: 0]
+  total_ingresos decimal(12,2) [not null, default: 0]
+  total_egresos decimal(12,2) [not null, default: 0]
+  monto_contado decimal(12,2) [not null, default: 0]
+  diferencia decimal(12,2) [not null, default: 0]
+  estado varchar(20) [not null, default: 'abierto']
+  observaciones text
+}
+
+Table arqueo_detalles {
+  id int [pk, increment]
+  arqueo_id int [not null, ref: > arqueos.id]
+  tipo varchar(20) [not null]
+  concepto varchar(200) [not null]
+  monto decimal(12,2) [not null, default: 0]
+  referencia varchar(100)
+}
+
+Table ventas_tmp {
+  id int [pk, increment]
+
+  usuario_id int [not null, ref: > usuarios.id]
+  inventario_id int [not null, ref: > inventarios.id]
+
+  cantidad int [not null]
+}
+
+Table ventas {
+  id int [pk, increment]
+  
+  sucursal_id int [not null, ref: > sucursales.id]
+  cliente_id int [ref: > clientes.id]
+  usuario_id int [ref: > usuarios.id]
+  
+  fecha_venta datetime [not null, default: `CURRENT_TIMESTAMP`]
+  total_venta decimal(12,2) [not null, default: 0.00]
+  estado enum('pendiente','emitida','cancelada','devuelta') [not null, default: 'emitida']
+  tipo_pago enum('efectivo','tarjeta','transferencia','mixto') [not null, default: 'efectivo']
+  notas text
+}
+
+Table ventas_detalle {
+  id int [pk, increment]
+  
+  venta_id int [ref: > ventas.id]
+  inventario_id int [not null, ref: > inventarios.id]
+  
+  cantidad int [not null]
+  precio_venta_unidad decimal(12,2) [not null]
+}
+
+Table ventas_historial {
+  id int [pk, increment]
+  venta_id int [ref: > ventas.id, not null]             
+
+  cliente_nombre varchar(255)
+  cliente_documento varchar(50)
+  cliente_email varchar(150)
+  cliente_celular varchar(150)
+
+  sucursal_nombre varchar(255)
+
+  usuario_nombre varchar(255)
+
+  fecha_venta datetime [not null]
+  total_venta decimal(12,2) [not null]
+  estado varchar(20) [not null]
+  tipo_pago varchar(20) [not null]
+  nota text
+
+  detalles json [not null]
+}
+
+Table inventario_ajustes {
+  id int [pk, increment]
+  inventario_id int [not null, ref: > inventarios.id]
+  usuario_id int [not null, ref: > usuarios.id]
+  tipo enum('entrada','salida') [not null]
+  cantidad int [not null]
+  motivo text [not null]
+  stock_anterior int [not null]
+  stock_posterior int [not null]
+}
+
+Table inventario_traslados {
+  id int [pk, increment]
+  inventario_origen_id int [not null, ref: > inventarios.id]
+  inventario_destino_id int [ref: > inventarios.id]
+  usuario_id int [not null, ref: > usuarios.id]
+  usuario_receptor_id int [ref: > usuarios.id]
+  sucursal_origen_id int [not null, ref: > sucursales.id]
+  sucursal_destino_id int [not null, ref: > sucursales.id]
+  cantidad int [not null]
+  motivo text
+  estado enum('pendiente','en_transito','recibido','cancelado') [not null, default: 'pendiente']
+  fecha_traslado datetime
+  fecha_recepcion datetime
+}

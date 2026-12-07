@@ -1,0 +1,880 @@
+/* ========================================================================
+   INVENTARIO — Styles for admin.inventarios (index & resumen)
+   ======================================================================== */
+
+@import url('https://fonts.bunny.net/css?family=space-grotesk:400,500,600,700&display=swap');
+@import url('https://fonts.bunny.net/css?family=outfit:300,400,500,600,700,800&display=swap');
+
+:root {
+    --inv-ink: #0f172a;
+    --inv-muted: #64748b;
+    --inv-soft: #e2e8f0;
+    --inv-glow: rgba(15, 23, 42, 0.08);
+    --inv-blue: #2563eb;
+    --inv-cyan: #0891b2;
+    --inv-emerald: #059669;
+    --inv-amber: #d97706;
+    --inv-rose: #e11d48;
+
+    --sum-bg-a: #f8fafc;
+    --sum-bg-b: #eef2ff;
+    --sum-card: #ffffff;
+    --sum-ink: #0b1221;
+    --sum-muted: #55617a;
+    --sum-line: #dbe4f0;
+    --sum-blue: #2563eb;
+    --sum-cyan: #0891b2;
+    --sum-emerald: #059669;
+    --sum-orange: #ea580c;
+    --sum-rose: #e11d48;
+    --sum-shadow: 0 24px 44px rgba(15, 23, 42, 0.09);
+}
+
+/* ----- Index (inventory-* prefix) ----- */
+
+.inventory-shell {
+    font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+}
+
+.inventory-hero {
+    border: 1px solid rgba(59, 130, 246, 0.15);
+    border-radius: 1.4rem;
+    background:
+        radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.22), transparent 48%),
+        radial-gradient(circle at 100% 100%, rgba(37, 99, 235, 0.2), transparent 42%),
+        linear-gradient(130deg, #ffffff, #f8fafc);
+    box-shadow: 0 28px 45px var(--inv-glow);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.inventory-hero h3 {
+    margin-bottom: 0.35rem;
+    color: var(--inv-ink);
+    font-weight: 700;
+}
+
+.inventory-hero p {
+    margin-bottom: 0;
+    color: var(--inv-muted);
+}
+
+.hero-chip-wrap {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+.hero-chip {
+    border-radius: 999px;
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    padding: 0.4rem 0.85rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--inv-ink);
+    background: #fff;
+}
+
+.inventory-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 0.95rem;
+    margin-bottom: 1rem;
+}
+
+.inventory-stat {
+    border: none;
+    border-radius: 1.1rem;
+    overflow: hidden;
+    box-shadow: 0 16px 38px var(--inv-glow);
+}
+
+.inventory-stat .card-body {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1.1rem;
+}
+
+.inventory-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.inventory-icon i,
+.module-badge i {
+    width: 100%;
+    height: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.inventory-stat .label {
+    margin: 0;
+    color: var(--inv-muted);
+    font-size: 0.82rem;
+}
+
+.inventory-stat .value {
+    margin: 0;
+    color: var(--inv-ink);
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.module-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .module-grid {
+        grid-template-columns: repeat(4, 1fr) !important;
+    }
+}
+
+.module-card {
+    border-radius: 1.1rem;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    box-shadow: 0 16px 35px var(--inv-glow);
+    background: #fff;
+    height: 100%;
+}
+
+.module-card .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 1rem;
+}
+
+.module-header {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.module-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 0.75rem;
+    background: rgba(37, 99, 235, 0.12);
+    color: var(--inv-blue);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.module-title {
+    margin: 0;
+    color: var(--inv-ink);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.module-desc {
+    margin: 0;
+    color: var(--inv-muted);
+    font-size: 0.88rem;
+    min-height: 42px;
+}
+
+/* ----- Resumen (sum-* prefix) ----- */
+
+.sum-shell {
+    font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+    color: var(--sum-ink);
+}
+
+.sum-hero {
+    border: 1px solid rgba(37, 99, 235, 0.18);
+    border-radius: 1.5rem;
+    background:
+        radial-gradient(circle at 0% 0%, rgba(14, 116, 144, 0.2), transparent 44%),
+        radial-gradient(circle at 100% 100%, rgba(37, 99, 235, 0.18), transparent 48%),
+        linear-gradient(130deg, var(--sum-bg-a), var(--sum-bg-b));
+    box-shadow: var(--sum-shadow);
+    overflow: hidden;
+}
+
+.sum-hero .card-body {
+    padding: 1.4rem;
+}
+
+.sum-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
+.sum-subtitle {
+    margin: 0.35rem 0 0;
+    color: var(--sum-muted);
+    max-width: 760px;
+}
+
+.sum-chip-row {
+    display: flex;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+    margin-top: 0.9rem;
+}
+
+.sum-chip {
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    border-radius: 999px;
+    padding: 0.33rem 0.72rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: #fff;
+    color: var(--sum-ink);
+}
+
+.sum-filter-panel {
+    margin-top: 1rem;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 1rem;
+    padding: 0.9rem;
+    backdrop-filter: blur(4px);
+}
+
+.sum-filter-panel .form-label {
+    margin-bottom: 0.35rem;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 700;
+    color: #334155;
+}
+
+.sum-grid-kpi {
+    margin-top: 1rem;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.9rem;
+}
+
+@media (min-width: 768px) {
+    .sum-grid-kpi {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.sum-kpi {
+    border: 1px solid rgba(148, 163, 184, 0.26);
+    border-radius: 1.05rem;
+    box-shadow: var(--sum-shadow);
+    background: var(--sum-card);
+    height: 100%;
+}
+
+.sum-kpi .card-body {
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.sum-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    flex-shrink: 0;
+    align-self: center;
+}
+
+.sum-icon i,
+.sum-icon .bi {
+    line-height: 1;
+    vertical-align: middle;
+}
+
+.sum-kpi .label {
+    margin: 0;
+    font-size: 0.77rem;
+    color: var(--sum-muted);
+}
+
+.sum-kpi .value {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--sum-ink);
+}
+
+.sum-panels {
+    margin-top: 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+.sum-panel {
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 1.1rem;
+    box-shadow: var(--sum-shadow);
+    background: #fff;
+    overflow: hidden;
+}
+
+.sum-panel .card-header {
+    background: #fff;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    padding: 0.88rem 1rem;
+}
+
+.sum-panel .card-header h6 {
+    margin: 0;
+    font-weight: 800;
+    color: var(--sum-ink);
+}
+
+.sum-panel .card-body {
+    padding: 1rem;
+}
+
+.sum-chart {
+    min-height: 280px;
+}
+
+.sum-empty {
+    min-height: 230px;
+    border: 1px dashed rgba(148, 163, 184, 0.5);
+    border-radius: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    text-align: center;
+    padding: 1rem;
+}
+
+.sum-rank {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.sum-rank-item {
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 0.8rem;
+    padding: 0.7rem 0.8rem;
+}
+
+.sum-rank-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 0.48rem;
+}
+
+.sum-rank-name {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--sum-ink);
+}
+
+.sum-rank-value {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--sum-muted);
+    font-weight: 700;
+}
+
+.sum-progress {
+    width: 100%;
+    height: 0.46rem;
+    border-radius: 999px;
+    background: #e2e8f0;
+    overflow: hidden;
+}
+
+.sum-progress-bar {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #0284c7, #2563eb);
+}
+
+.sum-metric-strip {
+    margin-top: 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.7rem;
+}
+
+.sum-metric-card {
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 0.85rem;
+    padding: 0.78rem 0.82rem;
+    background: #fff;
+}
+
+.sum-metric-card p {
+    margin: 0;
+}
+
+.sum-metric-label {
+    color: var(--sum-muted);
+    font-size: 0.78rem;
+}
+
+.sum-metric-value {
+    margin-top: 0.2rem !important;
+    color: var(--sum-ink);
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+
+.sum-table-card {
+    margin-top: 1rem;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: var(--sum-shadow);
+    background: #fff;
+}
+
+.sum-table-card .card-header {
+    background: #fff;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.26);
+    padding: 0.85rem 1rem;
+}
+
+.sum-table-card .card-header h6 {
+    margin: 0;
+    font-weight: 800;
+}
+
+.sum-table-card .table {
+    margin-bottom: 0;
+}
+
+.sum-table-card .table th {
+    font-size: 0.77rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: #334155;
+}
+
+.sum-table-card .table td {
+    font-size: 0.86rem;
+    vertical-align: middle;
+}
+
+.sum-badge {
+    border-radius: 999px;
+    padding: 0.2rem 0.55rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.sum-badge-danger {
+    background: rgba(225, 29, 72, 0.14);
+    color: #be123c;
+}
+
+.sum-badge-warning {
+    background: rgba(234, 88, 12, 0.15);
+    color: #c2410c;
+}
+
+.sum-badge-safe {
+    background: rgba(5, 150, 105, 0.14);
+    color: #047857;
+}
+
+.sum-pill {
+    border-radius: 999px;
+    padding: 0.28rem 0.6rem;
+    font-size: 0.74rem;
+    font-weight: 700;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    color: #334155;
+    background: #fff;
+}
+
+.sum-pill-grid {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+/* ----- Detail table (sorprendente) ----- */
+
+.sum-table-card {
+    position: relative;
+}
+
+.sum-table-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.15), rgba(8, 145, 178, 0.1), rgba(5, 150, 105, 0.12));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+.sum-detail-table {
+    font-size: 0.78rem;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.sum-detail-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    white-space: nowrap;
+    font-size: 0.65rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #1e293b;
+    padding: 0.85rem 0.65rem;
+    border: none;
+    background: linear-gradient(180deg, #f1f5f9 0%, #f8fafc 100%);
+    border-bottom: 2px solid;
+    border-image: linear-gradient(90deg, #2563eb, #0891b2, #059669) 1;
+}
+
+.sum-detail-table thead th:first-child {
+    border-radius: 0;
+}
+
+.sum-detail-table tbody td {
+    white-space: nowrap;
+    vertical-align: middle;
+    padding: 0.65rem 0.65rem;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    background: #fff;
+    transition: all 0.2s ease;
+}
+
+.sum-detail-table tbody tr {
+    transition: background 0.15s ease;
+}
+
+.sum-detail-table tbody tr:nth-child(odd) td {
+    background: #fff;
+}
+
+.sum-detail-table tbody tr:nth-child(even) td {
+    background: #f8fafc;
+}
+
+.sum-detail-table tbody tr.row-expiring td {
+    background: #fef9c3 !important;
+}
+
+.sum-detail-table tbody tr.row-expired td {
+    background: #fee2e2 !important;
+}
+
+
+
+.sum-detail-table tbody tr td:first-child {
+    width: 48px;
+    min-width: 48px;
+    max-width: 48px;
+    white-space: nowrap;
+    vertical-align: middle;
+    padding: 0.65rem 0.4rem;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.sum-detail-table tbody tr td:nth-child(2) {
+    font-weight: 600;
+    color: #0f172a;
+    border-left: 3px solid transparent;
+    min-width: 340px;
+    max-width: 480px;
+    width: 380px;
+}
+
+.sum-detail-table tbody tr td:nth-child(2) .product-detail-wrap {
+    overflow: hidden;
+}
+
+.sum-detail-table tbody tr td:nth-child(2) .product-detail-wrap .product-name {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sum-detail-table tbody tr td:nth-child(2) .product-detail-wrap .product-name .product-sub {
+    font-weight: 500;
+    color: #64748b;
+    font-size: 0.75rem;
+    margin-left: 0.3rem;
+}
+
+.sum-detail-table tbody tr td:nth-child(2) .product-detail-wrap .product-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.6rem;
+    margin-top: 0.15rem;
+}
+
+.sum-detail-table tbody tr td:nth-child(2) .product-detail-wrap .product-meta span {
+    font-size: 0.7rem;
+    color: #64748b;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+}
+
+.sum-detail-table tbody tr td:nth-child(2) .product-detail-wrap .product-meta span i {
+    font-size: 0.65rem;
+    opacity: 0.6;
+}
+
+
+
+.sum-detail-table .sum-badge {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+.sum-detail-table .sum-badge-danger {
+    background: linear-gradient(135deg, #fef2f2, #fee2e2);
+    color: #b91c1c;
+    box-shadow: 0 1px 3px rgba(185, 28, 28, 0.15);
+}
+
+.sum-detail-table .sum-badge-warning {
+    background: linear-gradient(135deg, #fff7ed, #ffedd5);
+    color: #c2410c;
+    box-shadow: 0 1px 3px rgba(194, 65, 12, 0.15);
+}
+
+.sum-detail-table .sum-badge-safe {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+    color: #15803d;
+    box-shadow: 0 1px 3px rgba(21, 128, 61, 0.15);
+}
+
+.sum-table-card:last-of-type .card-header {
+    background: linear-gradient(135deg, #f8fafc, #fff);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    padding: 1rem 1.15rem;
+}
+
+.sum-table-card:last-of-type .card-header h6 {
+    font-size: 1rem;
+    background: linear-gradient(135deg, #0f172a, #2563eb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.sum-table-card .card-footer {
+    background: linear-gradient(180deg, #f8fafc, #fff);
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+    padding: 0.75rem 1rem;
+}
+
+.sum-table-card .card-footer .pagination {
+    margin-bottom: 0;
+    justify-content: center;
+}
+
+.sum-table-card .card-footer .pagination .page-link {
+    border: none;
+    border-radius: 0.5rem;
+    margin: 0 0.15rem;
+    padding: 0.35rem 0.7rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #475569;
+    background: transparent;
+    transition: all 0.2s ease;
+}
+
+.sum-table-card .card-footer .pagination .page-link:hover {
+    background: linear-gradient(135deg, #dbeafe, #eff6ff);
+    color: #2563eb;
+    transform: translateY(-1px);
+}
+
+.sum-table-card .card-footer .pagination .page-item.active .page-link {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+}
+
+.sum-detail-table .stock-value {
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.sum-detail-table .stock-range {
+    color: #94a3b8;
+    font-size: 0.7rem;
+    font-weight: 500;
+}
+
+.sum-detail-table .stock-bar-wrap {
+    width: 100%;
+    max-width: 120px;
+}
+
+.sum-detail-table .stock-bar-track {
+    height: 4px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    overflow: hidden;
+}
+
+.sum-detail-table .stock-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.3s ease;
+}
+
+.sum-detail-table .price {
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.sum-detail-table .margin {
+    font-weight: 600;
+}
+
+.sum-detail-table .margin-positive {
+    color: #059669;
+}
+
+.sum-detail-table .margin-negative {
+    color: #dc2626;
+}
+
+.sum-detail-table .status-pill-table {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+}
+
+.sum-detail-table .status-pill-table::before {
+    content: '';
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.sum-detail-table .status-normal {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+    color: #15803d;
+}
+
+.sum-detail-table .status-normal::before {
+    background: #22c55e;
+}
+
+.sum-detail-table .status-warning {
+    background: linear-gradient(135deg, #fff7ed, #ffedd5);
+    color: #c2410c;
+}
+
+.sum-detail-table .status-warning::before {
+    background: #f97316;
+}
+
+.sum-detail-table .status-danger {
+    background: linear-gradient(135deg, #fef2f2, #fee2e2);
+    color: #b91c1c;
+}
+
+.sum-detail-table .status-danger::before {
+    background: #ef4444;
+}
+
+.sum-detail-table .status-muted {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.sum-detail-table .status-muted::before {
+    background: #94a3b8;
+}
+
+.sum-detail-table .status-info {
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    color: #1d4ed8;
+}
+
+.sum-detail-table .status-info::before {
+    background: #3b82f6;
+}
+
+.sum-detail-table tbody tr td .date-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.75rem;
+    color: #475569;
+}
+
+/* ----- Shared / responsive ----- */
+
+@media (max-width: 767px) {
+    .inventory-hero {
+        padding: 1.1rem;
+    }
+    .inventory-stat .value {
+        font-size: 1.2rem;
+    }
+    .sum-hero .card-body {
+        padding: 1rem;
+    }
+    .sum-title {
+        font-size: 1.2rem;
+    }
+    .sum-grid-kpi {
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    }
+    .sum-kpi .value {
+        font-size: 1.06rem;
+    }
+    .sum-chart {
+        min-height: 240px;
+    }
+}
